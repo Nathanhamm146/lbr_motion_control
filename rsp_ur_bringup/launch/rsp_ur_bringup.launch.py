@@ -16,6 +16,10 @@ def generate_launch_description():
         FindPackageShare('lbr_description'), 'ros2_control', 'initial_positions.yaml'
     ])
 
+    joint_limits_config = PathJoinSubstitution([
+        FindPackageShare('rsp_ur_bringup'), 'config', 'joint_limits.yaml'
+    ])
+
     robot_description_content_sim = Command(
     [
         PathJoinSubstitution([FindExecutable(name="xacro")]),
@@ -37,11 +41,11 @@ def generate_launch_description():
     )
 
     rviz_config_file = PathJoinSubstitution(
-        [FindPackageShare('rsp_ur_bringup'), "rviz", "as7rviz2.rviz"]
+        [FindPackageShare('rsp_ur_bringup'), "rviz", "rsp_ur.rviz"]
     )
 
     world_config_file = PathJoinSubstitution(
-        [FindPackageShare('rsp_ur_bringup'), "words", "as7world.sdf"]
+        [FindPackageShare('rsp_ur_bringup'), "worlds", "world.sdf"]
     )
 
     robot_description = {"robot_description": robot_description_content_sim}
@@ -114,7 +118,7 @@ def generate_launch_description():
         executable='ik_solver',
         name='ik_solver',
         output='screen',
-        parameters=[robot_description],
+        parameters=[robot_description, joint_limits_config],
     )
 
     rviz_node = Node(
@@ -125,6 +129,13 @@ def generate_launch_description():
         arguments=["-d", rviz_config_file],
     )
 
+    ros_tcp_endpoint = Node(
+        package='ros_tcp_endpoint',
+        executable='default_server_endpoint',
+        name='ros_tcp_endpoint',
+        parameters=[{'ROS_IP': '0.0.0.0'}],  
+        output='screen'
+    )
     return LaunchDescription([
         gz_sim_command,
         create_command,
@@ -135,5 +146,6 @@ def generate_launch_description():
         ign_rviz_bridge,
         rgbd_static_pub,
         ik_solver_node,
-        rviz_node
+        rviz_node,
+        ros_tcp_endpoint
     ])

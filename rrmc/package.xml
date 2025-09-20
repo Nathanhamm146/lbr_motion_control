@@ -4,7 +4,7 @@
   <name>rrmc</name>
   <version>0.0.0</version>
   <description>TODO: Package description</description>
-  <maintainer email="zliu189@jhu.edu">zixuan</maintainer>
+  <maintainer email="nathan@gmail.com">nathan</maintainer>
   <license>TODO: License declaration</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
@@ -18,6 +18,11 @@
   <depend>geometry_msgs</depend>
   <depend>sensor_msgs</depend>
   <depend>tf2_kdl</depend>
+  <depend>reflexxes_wrapper</depend>
+  <depend>libreflexxestype2</depend>
+
+  <exec_depend>python3-matplotlib</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
 
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_lint_common</test_depend>

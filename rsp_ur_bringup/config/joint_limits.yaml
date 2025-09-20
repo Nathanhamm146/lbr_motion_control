@@ -1,0 +1,43 @@
+ik_solver:
+  ros__parameters:
+    base_frame: "lbr_link_0"
+    tool_frame: "lbr_link_ee" 
+    tolerance: 0.01
+    max_ik_iterations: 100
+    ik_tolerance: 1e-6
+    
+    A1:
+      lower: -170.0
+      upper: 170.0
+      velocity: 85.0
+      effort: 200.0
+    A2:
+      lower: -120.0
+      upper: 120.0
+      velocity: 85.0
+      effort: 200.0
+    A3:
+      lower: -170.0
+      upper: 170.0
+      velocity: 100.0
+      effort: 200.0
+    A4:
+      lower: -120.0
+      upper: 120.0
+      velocity: 75.0
+      effort: 200.0
+    A5:
+      lower: -170.0
+      upper: 170.0
+      velocity: 130.0
+      effort: 200.0
+    A6:
+      lower: -120.0
+      upper: 120.0
+      velocity: 135.0
+      effort: 200.0
+    A7:
+      lower: -175.0
+      upper: 175.0
+      velocity: 135.0
+      effort: 200.0
